@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Night Game — Cyberpunk Time-Slow Shooter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="chrome-grid"></div>
+      <div class="scanlines"></div>
+      <canvas id="game" aria-label="Night Game playfield"></canvas>
+
+      <header class="hud top-hud" aria-live="polite">
+        <div class="brand">
+          <div class="brand-kicker">NIGHT GAME</div>
+          <div class="brand-sub">CYBERPUNK SURVIVAL LOOP</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+          <div class="stat"><span>Kills</span><strong id="kills">0</strong></div>
+          <div class="stat"><span>Time</span><strong id="time">0.0</strong></div>
+        </div>
+      </header>
+
+      <section class="meters hud">
+        <div class="meter-card">
+          <div class="meter-label-row"><span>HP</span><span id="hpText">100 / 100</span></div>
+          <div class="meter"><div id="hpBar" class="meter-fill hp"></div></div>
+        </div>
+        <div class="meter-card slow-card">
+          <div class="meter-label-row"><span>Chrono</span><span id="slowText">100%</span></div>
+          <div class="meter"><div id="slowBar" class="meter-fill slow"></div></div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Touch controls">
+        <div class="control-cluster left-cluster">
+          <div id="movePad" class="pad">
+            <div class="pad-ring"></div>
+            <div id="moveKnob" class="pad-knob"></div>
+            <div class="pad-label">MOVE</div>
+          </div>
+        </div>
+        <div class="control-cluster right-cluster">
+          <button id="shootButton" class="action-button shoot" type="button">FIRE</button>
+          <button id="slowButton" class="action-button slow" type="button">SLOW</button>
+        </div>
+      </section>
+
+      <section id="overlayStart" class="overlay active">
+        <div class="panel intro-panel">
+          <p class="eyebrow">NEON LOOP // NIGHT SESSION</p>
+          <h1>Night Game</h1>
+          <p class="lead">Survive the district. Melt enemies with precise fire. Bend time when the swarm closes in.</p>
+          <ul class="feature-list">
+            <li><span>Move</span><strong>Left thumb joystick</strong></li>
+            <li><span>Shoot</span><strong>Hold FIRE to auto-target the nearest threat</strong></li>
+            <li><span>Time Slow</span><strong>Hold SLOW to drain chrono and bend the fight</strong></li>
+          </ul>
+          <button id="startButton" class="primary-button" type="button">Start Run</button>
+        </div>
+      </section>
+
+      <section id="overlayGameOver" class="overlay">
+        <div class="panel end-panel">
+          <p class="eyebrow danger">SIGNAL LOST</p>
+          <h2>Run Over</h2>
+          <div class="results-grid">
+            <div><span>Final Score</span><strong id="finalScore">0</strong></div>
+            <div><span>Kills</span><strong id="finalKills">0</strong></div>
+            <div><span>Time Alive</span><strong id="finalTime">0.0s</strong></div>
+            <div><span>Best Score</span><strong id="bestScore">0</strong></div>
+          </div>
+          <button id="restartButton" class="primary-button" type="button">Retry Instantly</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
